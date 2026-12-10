@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Animation</title>
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(to right, #dbeafe, #fce7f3);
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-attachment: fixed;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        h1 {
+            color: #333;
+            margin-top: 30px;
+            font-size: 35px;
+        }
+
+        /* Moving Text */
+        .marquee {
+            width: 100%;
+            overflow: hidden;
+            white-space: nowrap;
+            margin: 20px 0;
+            font-size: 25px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .left {
+            animation: moveLeft 8s linear infinite;
+        }
+
+        .right {
+            animation: moveRight 8s linear infinite;
+        }
+
+        @keyframes moveLeft {
+            from {
+                transform: translateX(100%);
+            }
+            to {
+                transform: translateX(-100%);
+            }
+        }
+
+        @keyframes moveRight {
+            from {
+                transform: translateX(-100%);
+            }
+            to {
+                transform: translateX(100%);
+            }
+        }
+
+        /* Animated Box */
+        .box {
+            width: 100px;
+            height: 100px;
+            margin: 40px auto;
+            background-color: red;
+            animation: juan 4s infinite;
+        }
+
+        @keyframes juan {
+            0% {
+                background-color: red;
+                transform: rotate(0deg);
+            }
+
+            25% {
+                background-color: yellow;
+                transform: rotate(90deg);
+            }
+
+            50% {
+                background-color: blue;
+                transform: rotate(180deg);
+            }
+
+            100% {
+                background-color: green;
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Vertical Animation */
+        .vertical {
+            height: 120px;
+            overflow: hidden;
+            font-size: 22px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .up {
+            animation: moveUp 4s linear infinite;
+        }
+
+        .down {
+            animation: moveDown 4s linear infinite;
+        }
+
+        @keyframes moveUp {
+            from {
+                transform: translateY(120px);
+            }
+            to {
+                transform: translateY(-120px);
+            }
+        }
+
+        @keyframes moveDown {
+            from {
+                transform: translateY(-120px);
+            }
+            to {
+                transform: translateY(120px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Animation</h1>
+
+    <div class="marquee left">
+        SDIHS
+    </div>
+
+    <div class="marquee right">
+        SDIHS
+    </div>
+
+    <div class="box"></div>
+
+    <div class="vertical">
+        <div class="up">SDIHS</div>
+    </div>
+
+    <div class="vertical">
+        <div class="down">SDIHS</div>
+    </div>
+
+</body>
+</html>
+

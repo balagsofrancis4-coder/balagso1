@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Personal Website</title>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Header */
+  header {
+    background-color: green;
+    color: white;
+    text-align: center;
+    padding: 20px;
+  }
+
+  /* Top Navigation Bar */
+  ul.navbar {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: blue;
+  }
+
+  ul.navbar li {
+    float: left;
+  }
+
+  ul.navbar li a, .dropbtn {
+    display: inline-block;
+    color: white;
+    text-align: center;
+    padding: 14px 16px;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  ul.navbar li a:hover, .dropdown:hover .dropbtn {
+    background-color: lightgreen;
+  }
+
+  .dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: blue;
+    min-width: 160px;
+    max-height: 70vh;
+    overflow-y: auto;
+    z-index: 1;
+  }
+
+  .dropdown-content a {
+    color: red;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    text-align: left;
+  }
+
+  .dropdown-content a:hover {
+    background-color: lightyellow;
+  }
+
+  .dropdown:hover .dropdown-content {
+    display: block;
+  }
+
+  /* Main Container and Sidebar */
+  .container {
+    display: flex;
+    min-height: 450px;
+  }
+
+  nav.sidebar {
+    width: 220px;
+    flex-shrink: 0;
+    background: yellow;
+    padding: 20px;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+  }
+
+  nav.sidebar ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  nav.sidebar li {
+    margin-bottom: 50px;
+  }
+
+  nav.sidebar a {
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    text-size: 20px;
+  }
+
+  nav.sidebar a:hover {
+    text-decoration: underline;
+  }
+
+  /* Main Content Box */
+  #content {
+    flex: 1;
+    padding: 20px;
+    min-width: 0;
+  }
+
+  /* Footer */
+  footer {
+    background-color: green;
+    color: white;
+    text-align: center;
+    padding: 10px;
+  }
+
+  /* Mobile Layout */
+  @media screen and (max-width: 600px) {
+    .container {
+      display: flex;
+      flex-direction: row;
+    }
+
+    nav.sidebar {
+      width: 125px;
+      padding: 10px;
+    }
+
+    nav.sidebar a {
+      font-size: 12px;
+    }
+
+    #content {
+      padding: 12px;
+    }
+
+    ul.navbar li a {
+      padding: 12px 10px;
+      font-size: 13px;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>SDIHS</h1>
+  </header>
+
+  <!-- Top Navigation Menu -->
+  <ul class="navbar">
+    <li><a href="https://depedsantarosa.ph/">Home</a></li>
+
+    <li><a href="#" onclick="loadContent('term1')">Term 1</a></li>
+
+    <li class="dropdown">
+      <a href="javascript:void(0)" class="dropbtn">Term 2</a>
+
+      <div class="dropdown-content">
+        <a href="Activity1.html">Activity 1</a><br>
+        <a href="Activity2.html">Activity 2</a><br>
+        <a href="Image.html">Activity 3</a><br>
+        <a href="border.html">Activity 4</a><br>
+        <a href="link.html">Activity 5</a><br>
+        <a href="button.html">Activity 6</a><br>
+        <a href="list.html">Activity 7</a><br>
+        <a href="table.html">Activity 8</a><br>
+        <a href="alignment.html">Activity 9</a><br>
+        <a href="animation.html">Activity 10</a><br>
+        <a href="groupweb.html">Activity 11</a><br>
+        <a href="personalweb.html">Activity 12</a><br>
+
+<a href="scratch.html">Activity 13</a><br>
+      </div>
+    </li>
+    <li><a href="#" onclick="loadContent('term3')">Term 3</a></li>
+    <li><a href="#" onclick="loadContent('about')">About</a></li>
+  </ul>
+
+  <!-- Sidebar and Dynamic Content Area -->
+  <div class="container">
+
+    <nav class="sidebar">
+      <ul>
+        <li><a onclick="loadContent('mission')">Mission</a></li>
+        <li><a onclick="loadContent('info1')">Vision</a></li>
+        <li><a onclick="loadContent('info2')">Core Values</a></li>
+        <li><a onclick="loadContent('info3')">Philosophy</a></li>
+      </ul>
+    </nav>
+
+    <div id="content">
+      <h2>Welcome to my website</h2>
+      <p>I am Francis Balagso from 10-Pulag.</p>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p> &copy;Batang santo likas na mabait, matalino, at aktibo</p>
+  </footer>
+
+  <script>
+
+    function loadContent(section) {
+
+      const content = document.getElementById('content');
+
+      if (section === 'home') {
+        content.innerHTML = `
+          <img src="me2.jpeg"
+style="width:250px;height:250px;
+border: 10px orange ridge;"> 
+<h2>I am Nollie Pantig from 10-Pulag</h2>
+          <p>This is my personal website project.</p>
+        `;
+      }
+
+      else if (section === 'mission') {
+        content.innerHTML = `
+          <h2>Mission</h2>
+          <p>TO PROTECT AND PROMOTE THE RIGHT OF EVERY FILIPINO TO QUALITY, EQUITABLE, CULTURE-BASED AND COMPLETE BASIC EDUCATION WHERE:</p>
+
+<p>•Students learn in a child-friendly, gender-sensitive, safe, and motivating environment</p>
+
+<p>Teachers facilitate learning and constantly nurture every learner</p>
+
+<p>Administrators and staff, as stewards of the institution, ensure an enabling and supportive environment for effective learning to happen</p>
+
+<p>Family, community, and other stakeholders are actively engaged and share responsibility to developing life-long learners.</p>
+        `;
+      }
+
+      else if (section === 'info1') {
+        content.innerHTML = `
+          <h2>Vision</h2>
+          <p>We dream of Filipinos who passionately love their country and whose competencies and values enable them to realize their full potential and contribute meaningfully to building the nation.</p>
+<p>We are learner-centered public institution that is itself constantly learning and building its capacity to pursue its mission.</p>
+        `;
+      }
+
+      else if (section === 'info2') {
+        content.innerHTML = `
+          <h2>Core Values</h2>
+          <p>Maka-Diyos</p>
+          <p>Maka-tao</p>
+          <p>Makakalikasan</p>
+          <p>Makabansa</p>
+        `;
+      }
+
+      else if (section === 'info3') {
+        content.innerHTML = `
+          <h2>Philosophy</h2>
+         <p>The philosophies shape the principles that guide teaching and learning in the Philippines' education system.</p>
+<p>Perennialism</p>
+<p>Progressivism</p>
+<p>Reconstructionism</p>
+<p>Existentialism</p>
+<p>Pragmatism</p>
+<p>Rationalism</p>
+<p>Utilitarianism</p>
+<p>Empiricism</p>
+        `;
+      }
+
+      else if (section === 'term1') {
+        content.innerHTML = `
+          <h2>Term 1 - Visual Arts</h2>
+          <p>Visual arts are art forms that we mainly see with our eyes, such as drawing, painting, sculpture, photography, printmaking, and digital art. Artists use them to express ideas, feelings, and culture.</p>
+
+          <h3>Elements of Art</h3>
+          <p>Line</p>
+          <p>Shape</p>
+          <p>Form</p>
+          <p>Color</p>
+          <p>Value</p>
+          <p>Texture</p>
+          <p>Space</p>
+
+          <h3>Principles of Art</h3>
+          <p>Balance</p>
+          <p>Contrast</p>
+          <p>Emphasis</p>
+          <p>Movement</p>
+          <p>Pattern</p>
+          <p>Rhythm</p>
+          <p>Unity</p>
+
+          <h3>Filipino Visual Artists</h3>
+          <p>Juan Luna - known for the painting Spoliarium</p>
+          <p>Fernando Amorsolo - known for his paintings of rural Philippine life and sunlit landscapes</p>
+          <p>Vicente Manansala - known for his cubist-style works</p>
+        `;
+      }
+
+      else if (section === 'term2') {
+        content.innerHTML = `
+          <h2>Term 2</h2>
+          <p>HTML stands for HyperText Markup Language. It is the standard coding language used to create and structure content on the World Wide Web.</p>
+        `;
+      }
+
+      else if (section === 'term3') {
+        content.innerHTML = `
+          <h2>Term 3</h2>
+          <p>Coming soon...</p>
+        `;
+      }
+
+      else if (section === 'about') {
+        content.innerHTML = `
+          <h2>About</h2>
+          <p>Welcome to my personal website.</p>
+        `;
+      }
+
+    }
+
+  </script>
+
+</body>
+</html>
